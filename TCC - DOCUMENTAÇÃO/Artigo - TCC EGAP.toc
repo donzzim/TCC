@@ -46,29 +46,30 @@
 \contentsline {subsection}{\numberline {4.10}Evidências e limites da verificação técnica}{19}{subsection.4.10}%
 \contentsline {subsection}{\numberline {4.11}Modelagem da solução proposta}{19}{subsection.4.11}%
 \contentsline {subsubsection}{\numberline {4.11.1}Arquitetura em camadas}{19}{subsubsection.4.11.1}%
-\contentsline {subsubsection}{\numberline {4.11.2}Fluxo de autenticação}{20}{subsubsection.4.11.2}%
-\contentsline {subsubsection}{\numberline {4.11.3}Fluxo de conferência patrimonial}{20}{subsubsection.4.11.3}%
-\contentsline {subsubsection}{\numberline {4.11.4}Entidades centrais do domínio}{21}{subsubsection.4.11.4}%
-\contentsline {subsubsection}{\numberline {4.11.5}Regras de negócio essenciais}{21}{subsubsection.4.11.5}%
-\contentsline {subsection}{\numberline {4.12}Desenvolvimento e implementação}{22}{subsection.4.12}%
-\contentsline {subsubsection}{\numberline {4.12.1}Backend Laravel}{22}{subsubsection.4.12.1}%
-\contentsline {subsubsection}{\numberline {4.12.2}Aplicativo mobile}{22}{subsubsection.4.12.2}%
-\contentsline {subsubsection}{\numberline {4.12.3}Tratamento de erros}{22}{subsubsection.4.12.3}%
-\contentsline {subsubsection}{\numberline {4.12.4}Segurança e escopo}{23}{subsubsection.4.12.4}%
-\contentsline {subsubsection}{\numberline {4.12.5}Compatibilidade com o legado}{23}{subsubsection.4.12.5}%
-\contentsline {section}{\numberline {5}Resultados}{23}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Funcionalidades entregues}{24}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Testes automatizados}{24}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Desempenho e estabilidade}{26}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Defeitos encontrados e corrigidos}{26}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Síntese dos resultados}{27}{subsection.5.5}%
-\contentsline {section}{\numberline {6}Sugestões e recomendações}{27}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Piloto para medir redução de retrabalho}{27}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Monitoramento da rastreabilidade}{27}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Cobertura de testes e padronização das regras}{28}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Preparação do ambiente de produção}{28}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Evoluções planejáveis}{28}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}Riscos e limitações}{28}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}Matriz de aderência entre problemas e solução}{28}{subsection.6.7}%
-\contentsline {section}{\numberline {7}Conclusão}{30}{section.7}%
-\contentsline {section}{Referências}{32}{section.7}%
+\contentsline {subsubsection}{\numberline {4.11.2}Padrões arquiteturais adotados}{20}{subsubsection.4.11.2}%
+\contentsline {subsubsection}{\numberline {4.11.3}Fluxo de autenticação}{22}{subsubsection.4.11.3}%
+\contentsline {subsubsection}{\numberline {4.11.4}Fluxo de conferência patrimonial}{22}{subsubsection.4.11.4}%
+\contentsline {subsubsection}{\numberline {4.11.5}Entidades centrais do domínio}{24}{subsubsection.4.11.5}%
+\contentsline {subsubsection}{\numberline {4.11.6}Regras de negócio essenciais}{24}{subsubsection.4.11.6}%
+\contentsline {subsection}{\numberline {4.12}Desenvolvimento e implementação}{25}{subsection.4.12}%
+\contentsline {subsubsection}{\numberline {4.12.1}Backend Laravel}{25}{subsubsection.4.12.1}%
+\contentsline {subsubsection}{\numberline {4.12.2}Aplicativo mobile}{25}{subsubsection.4.12.2}%
+\contentsline {subsubsection}{\numberline {4.12.3}Tratamento de erros}{25}{subsubsection.4.12.3}%
+\contentsline {subsubsection}{\numberline {4.12.4}Segurança e escopo}{26}{subsubsection.4.12.4}%
+\contentsline {subsubsection}{\numberline {4.12.5}Compatibilidade com o legado}{26}{subsubsection.4.12.5}%
+\contentsline {section}{\numberline {5}Resultados}{26}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Funcionalidades entregues}{27}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Testes automatizados}{27}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Desempenho e estabilidade}{29}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Defeitos encontrados e corrigidos}{29}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Síntese dos resultados}{30}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Sugestões e recomendações}{30}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Piloto para medir redução de retrabalho}{30}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Monitoramento da rastreabilidade}{30}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Cobertura de testes e padronização das regras}{31}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Preparação do ambiente de produção}{31}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Evoluções planejáveis}{31}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Riscos e limitações}{31}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Matriz de aderência entre problemas e solução}{32}{subsection.6.7}%
+\contentsline {section}{\numberline {7}Conclusão}{33}{section.7}%
+\contentsline {section}{Referências}{35}{section.7}%

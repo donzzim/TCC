@@ -489,11 +489,11 @@ GET & \path{/mobile-api/sessao} & Retorna a sessão: usuário, vínculo EGAP, se
 PUT & \path{/mobile-api/sessao/setor} & Troca o setor da sessão (somente para uma lotação do usuário). \\
 POST & \path{/mobile-api/logout} & Apaga o token; a sessão é removida em cascata. \\
 GET & \path{/mobile-api/notificacoes} & Lista notificações do usuário com total de não lidas. \\
-POST & \path{/mobile-api/notificacoes/\{id\}/lida} & Marca uma notificação como lida. \\
+POST & \path{/mobile-api/notificacoes/{id}/lida} & Marca uma notificação como lida. \\
 POST & \path{/mobile-api/notificacoes/lidas} & Marca todas as notificações como lidas. \\
 GET & \path{/mobile-api/dashboard} & Retorna resumo patrimonial, financeiro, da conferência e de pedidos. \\
 GET & \path{/mobile-api/bens} & Lista bens do setor com paginação, busca e foto. \\
-GET & \path{/mobile-api/bens/\{patrimonio\}} & Consulta bem por patrimônio, tombo ou identificador relacionado. \\
+GET & \path{/mobile-api/bens/{patrimonio}} & Consulta bem por patrimônio, tombo ou identificador relacionado. \\
 GET & \path{/mobile-api/conferencia} & Retorna inventário atual, atividade do setor, prazo e resumo. \\
 GET & \path{/mobile-api/conferencia/bens} & Lista bens da conferência filtrados por status. \\
 POST & \path{/mobile-api/conferencia/leituras} & Valida o código lido e localiza o bem numa única chamada. \\
@@ -501,7 +501,7 @@ POST & \path{/mobile-api/conferencia/nao-localizados} & Registra bens não local
 POST & \path{/mobile-api/conferencia/divergencias} & Registra divergências com o valor encontrado. \\
 POST & \path{/mobile-api/conferencia/finalizar} & Finaliza a atividade do setor quando não há pendências. \\
 GET & \path{/mobile-api/pedidos} & Lista pedidos do usuário em todos os setores. \\
-GET & \path{/mobile-api/pedidos/\{id\}} & Detalhe de um pedido do usuário, com itens. \\
+GET & \path{/mobile-api/pedidos/{id}} & Detalhe de um pedido do usuário, com itens. \\
 GET & \path{/mobile-api/pedidos/contexto} & Retorna complementos do setor para criação de pedido. \\
 GET & \path{/mobile-api/pedidos/materiais} & Catálogo de materiais de consumo ou permanentes. \\
 POST & \path{/mobile-api/pedidos} & Cria pedido mobile (funcionalidade complementar). \\
@@ -567,6 +567,36 @@ A solução pode ser compreendida em quatro camadas principais:
     \item \textbf{Camada de aplicação backend}: controllers Laravel que validam requisições, autenticam usuários e acionam serviços.
     \item \textbf{Camada de domínio e persistência}: services, models Eloquent e banco de dados EGAP.
 \end{enumerate}
+
+\subsubsection{Padrões arquiteturais adotados}
+
+As camadas descritas acima resultam da combinação de quatro padrões arquiteturais: monólito modular, MVC, API REST e aplicação de página única (SPA) publicada na web. Os fundamentos de MVC e de APIs REST foram apresentados no referencial teórico; esta subseção mostra onde cada padrão aparece no código do EGAP e qual é a sua contribuição para o inventário pelo aplicativo. O Quadro~\ref{tab:padroes-arquiteturais} resume essa relação.
+
+\begin{table}[H]
+\centering
+\caption{Padrões arquiteturais adotados no EGAP}
+\label{tab:padroes-arquiteturais}
+\begin{tabularx}{\textwidth}{L{2.6cm}L{5.4cm}Y}
+\toprule
+\textbf{Padrão} & \textbf{Onde aparece} & \textbf{Contribuição para o inventário} \\
+\midrule
+Monólito modular & Uma única aplicação Laravel, com models, serviços e grupos do painel separados por domínio (patrimônio, almoxarifado, pedidos, agendamento, entre outros). & Painel e aplicativo usam as mesmas regras e o mesmo banco, sem sincronização entre sistemas. \\
+MVC & Models Eloquent, controllers da API mobile e do painel, views Blade e páginas Filament, com a camada de serviços entre controllers e models. & A regra da conferência fica no backend, e não espalhada pelas telas. \\
+API REST & Rotas sob \texttt{/mobile-api}, recursos identificados por URL, métodos HTTP, respostas JSON e autenticação por token a cada requisição. & Contrato estável entre o aplicativo e o backend, verificado pelos testes automatizados. \\
+SPA na web & Build estático do \texttt{egap-mobile} em \path{public/egap-mobile}, servido em \texttt{/egap-mobile} no mesmo domínio da API; o painel Filament também roda em modo SPA. & O servidor usa o aplicativo no navegador do celular, sem loja de aplicativos, e as leituras sem rede ficam numa fila no aparelho. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Monólito modular.} Um monólito é implantado como uma única unidade; ele é modular quando o código interno é dividido em módulos com responsabilidades e limites definidos \cite{newman-monolith,fowler-monolith}. No EGAP, há um único projeto Laravel, um único processo de implantação e um único banco. O próprio Laravel serve o painel administrativo, a API e o build web do aplicativo. Internamente, models, serviços e grupos de navegação do Filament são separados por domínio, como \path{Patrimonio}, \path{Almoxarifado}, \path{Agendamento} e \path{PlanoContratacao}, e a conferência fica no módulo de serviços \path{Mobile}. A escolha evita a complexidade de microsserviços, como comunicação entre serviços, consistência distribuída e várias implantações, em um sistema mantido por uma equipe pequena e preso a um banco legado compartilhado. A transação que localiza um bem atualiza o item de inventário e o cadastro patrimonial no mesmo banco, o que seria mais difícil se esses dados estivessem em serviços separados. Os limites entre módulos, porém, são uma convenção de organização de pastas e não são impostos por ferramenta; manter essa separação depende de disciplina no desenvolvimento.
+
+\textbf{MVC.} O padrão Model-View-Controller organiza o backend \cite{laravel,sommerville}. Os models Eloquent representam as tabelas do banco e seus relacionamentos; os controllers da API mobile recebem a requisição, validam a entrada (na conferência, por meio de \textit{form requests}) e acionam os serviços; e a camada de visão aparece de duas formas: nas views Blade e páginas Filament do painel e, no caso da API, nas respostas JSON consumidas pelo aplicativo. Entre controllers e models está a camada de serviços (\textit{Service Layer}) \cite{fowler-service}, que concentra as regras do inventário, como no \texttt{ConferenciaBensService}. Assim, o MVC do projeto é complementado por essa camada, o que mantém os controllers curtos e permite que painel e API reutilizem as mesmas regras.
+
+\textbf{API REST.} A comunicação entre o aplicativo e o backend segue o estilo arquitetural REST \cite{fielding-rest}. Os recursos são identificados por URLs (\path{/mobile-api/bens/{patrimonio}} e \path{/mobile-api/conferencia/leituras}), as operações usam os métodos HTTP de acordo com sua natureza (GET para consulta, POST para registro e PUT para troca de setor), as respostas são JSON e cada requisição carrega o token Sanctum, sem depender de sessão de navegador. Os erros seguem formato único, com mensagem e código. Essa separação permite que o aplicativo evolua de forma independente do painel, desde que o contrato da API seja mantido; os testes automatizados descritos na seção de Resultados verificam esse contrato. A leitura de um bem também é idempotente na prática: o reenvio da mesma leitura retorna \path{ja_conferido} em vez de gerar novo registro, o que torna seguro o reenvio da fila offline.
+
+\textbf{SPA na web, com características de PWA.} Uma aplicação de página única (SPA) carrega a interface uma vez e troca as telas no próprio navegador, buscando apenas os dados no servidor; uma Progressive Web App (PWA) acrescenta a isso recursos como instalação no aparelho e funcionamento offline, normalmente por meio de manifesto e \textit{service worker} \cite{mdn-spa,mdn-pwa}. O \texttt{egap-mobile} é exportado pelo Expo com saída estática: cada rota é gerada como página HTML e, depois de carregada, a navegação entre telas acontece no navegador, pelo Expo Router. O build é servido pelo Laravel em \texttt{/egap-mobile}, no mesmo domínio da API, o que dispensa loja de aplicativos e configuração de CORS. O aplicativo já reúne algumas características associadas a PWAs, como uso direto no navegador do celular, acesso à câmera e fila local de leituras para setores sem rede. Entretanto, o build atual não inclui manifesto nem \textit{service worker}: o aplicativo ainda não pode ser instalado como PWA, e seus arquivos não ficam disponíveis sem conexão. Por esse motivo, o trabalho o caracteriza como SPA com características de PWA, e a conversão completa é indicada nas evoluções planejáveis. O painel Filament também opera em modo SPA, carregando as páginas sem recarregar o navegador inteiro.
+
+Em conjunto, os quatro padrões sustentam a proposta do trabalho: o monólito modular e o MVC mantêm as regras e os dados do inventário em um único lugar, a API REST expõe essas regras ao aplicativo por um contrato verificável, e a publicação como SPA na web leva a conferência ao local onde o bem está, sem exigir instalação.
 
 \subsubsection{Fluxo de autenticação}
 
@@ -809,7 +839,7 @@ O teste de carga mostrou que cerca de 600 ms de cada requisição eram gastos ap
 
 \subsection{Evoluções planejáveis}
 
-A integração mobile permite planejar novos recursos vinculados ao EGAP, como leitura de QR Code em termos, assinatura digital de movimentações, notificações push no aparelho, extensão da fila offline para divergências e não localizados, permissão própria para o aplicativo no lugar da permissão geral do EGAP e dashboards gerenciais. Cada evolução deve preservar autorização no backend e compatibilidade com os dados existentes.
+A integração mobile permite planejar novos recursos vinculados ao EGAP, como leitura de QR Code em termos, assinatura digital de movimentações, notificações push no aparelho, conversão do build web em PWA completa (manifesto e \textit{service worker}, permitindo instalação e abertura sem rede), extensão da fila offline para divergências e não localizados, permissão própria para o aplicativo no lugar da permissão geral do EGAP e dashboards gerenciais. Cada evolução deve preservar autorização no backend e compatibilidade com os dados existentes.
 
 \subsection{Riscos e limitações}
 
@@ -916,6 +946,21 @@ PRESSMAN, R. S.; MAXIM, B. R. \textbf{Software Engineering: A Practitioner's App
 
 \bibitem{fowler-service}
 FOWLER, M. \textbf{Service Layer}. In: Patterns of Enterprise Application Architecture. Disponível em: \url{https://martinfowler.com/eaaCatalog/serviceLayer.html}. Acesso em: 25 maio 2026.
+
+\bibitem{fielding-rest}
+FIELDING, Roy Thomas. \textbf{Architectural Styles and the Design of Network-based Software Architectures}. Tese (Doutorado em Ciência da Informação e Computação) -- University of California, Irvine, 2000. Disponível em: \url{https://ics.uci.edu/~fielding/pubs/dissertation/top.htm}. Acesso em: 26 nov. 2026.
+
+\bibitem{newman-monolith}
+NEWMAN, Sam. \textbf{Monolith to Microservices: Evolutionary Patterns to Transform Your Monolith}. Sebastopol: O'Reilly Media, 2019.
+
+\bibitem{fowler-monolith}
+FOWLER, M. \textbf{MonolithFirst}. 2015. Disponível em: \url{https://martinfowler.com/bliki/MonolithFirst.html}. Acesso em: 26 nov. 2026.
+
+\bibitem{mdn-spa}
+MDN WEB DOCS. \textbf{SPA (Single-page application)}. Disponível em: \url{https://developer.mozilla.org/en-US/docs/Glossary/SPA}. Acesso em: 26 nov. 2026.
+
+\bibitem{mdn-pwa}
+MDN WEB DOCS. \textbf{Progressive web apps}. Disponível em: \url{https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps}. Acesso em: 26 nov. 2026.
 
 \bibitem{egap-repo}
 CÉSAR, Lucas. \textbf{EGAP: sistema administrativo e inventário mobile}. Código-fonte do projeto em repositório local. Versões analisadas em: 25 maio 2026 e 17 nov. 2026.

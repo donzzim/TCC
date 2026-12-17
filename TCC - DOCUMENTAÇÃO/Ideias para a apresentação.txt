@@ -25,7 +25,7 @@ Registrado em 23/11/2026
    - Fotos de etiquetas em bom estado, desgastadas e com tombo antigo.
    - Mostram por que a digitação manual gera erro e por que o app aceita
      digitar o código quando a câmera não consegue ler.
-   - Lugar sugerido: slide 3 (problema) ou slide 8 (fluxo da conferência).
+   - Lugar sugerido: slide 3 (problema) ou slide 9 (fluxo da conferência).
 
 
 4. VÍDEO OU GIF CURTO DA LEITURA
@@ -62,14 +62,15 @@ Registrado em 23/11/2026
 8. PAINEL WEB ACOMPANHANDO EM TEMPO REAL
    - Captura do painel (Filament) mostrando o progresso do setor enquanto
      alguém confere pelo app.
-   - Reforça a ideia de "uma só fonte de verdade" (slide 7, arquitetura).
+   - Reforça a ideia de "uma só fonte de verdade" (slide 7, arquitetura) e
+     ilustra o passo 5 do slide 8 (ciclo do inventário).
 
 
 9. RESULTADO DE UM PILOTO (se der tempo antes da defesa)
    - Conferir um setor pequeno pelo app e anotar: tempo gasto, bens lidos,
      não localizados, divergências e pendências no final.
    - Se possível, comparar com o mesmo setor no procedimento manual.
-   - Vale mais que qualquer estimativa; entraria antes do slide 14.
+   - Vale mais que qualquer estimativa; entraria antes do slide 13 (limitações).
 
 
 10. OUTROS AJUSTES POSSÍVEIS

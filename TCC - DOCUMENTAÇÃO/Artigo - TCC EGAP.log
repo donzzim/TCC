@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.17)  17 NOV 2026 14:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.17)  26 NOV 2026 18:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -578,33 +578,33 @@ Package microtype Info: Loading generic protrusion settings for font family
 ]
 [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15]
 ignored error: Infinite glue shrinkage found in box being split [16] [17]
-[18] [19] [20] [21] [22] [23] [24] [25] [26] [27] [28]
-ignored error: Infinite glue shrinkage found in box being split [29] [30]
-[31] [32
+[18] [19] [20] [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31]
+ignored error: Infinite glue shrinkage found in box being split [32] [33]
+[34] [35
 
-] [33] (Artigo - TCC EGAP.aux)
+] [36] (Artigo - TCC EGAP.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `"Artigo - TCC EGAP".out' has not changed.
-(rerunfilecheck)             Checksum: D0CFF473DDAFC380DA7202B9633CFC29;15210.
+(rerunfilecheck)             Checksum: 7C399AEC58DE04093484C12284F368F0;15439.
  ) 
 Here is how much of TeX's memory you used:
- 14174 strings out of 467871
- 236141 string characters out of 5418859
- 714091 words of memory out of 5000000
- 42572 multiletter control sequences out of 15000+600000
- 670036 words of font info for 137 fonts, out of 8000000 for 9000
+ 14199 strings out of 467871
+ 236491 string characters out of 5418859
+ 714333 words of memory out of 5000000
+ 42579 multiletter control sequences out of 15000+600000
+ 670520 words of font info for 141 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1152b,673s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,1398b,690s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/User/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb
 ><C:/Users/User/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><
 C:/Users/User/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C
 :/Users/User/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb>
-Output written on "Artigo - TCC EGAP.pdf" (40 pages, 295354 bytes).
+Output written on "Artigo - TCC EGAP.pdf" (43 pages, 312218 bytes).
 PDF statistics:
- 724 PDF objects out of 1000 (max. 8388607)
- 172 named destinations out of 1000 (max. 500000)
- 25673 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 769 PDF objects out of 1000 (max. 8388607)
+ 182 named destinations out of 1000 (max. 500000)
+ 25681 words of extra memory for PDF output out of 29859 (max. 10000000)
 
